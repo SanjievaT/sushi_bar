@@ -1,0 +1,20 @@
+{% extends 'sushi_bar_app/base.html' %}
+{% block title %}Категории | MISO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Категории</h1>
+</div>
+<table class="styled-table">
+    <thead><tr><th>Название</th><th>Скидка</th></tr></thead>
+    <tbody>
+    {% for c in categories %}
+    <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.discount }}%</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">Нет категорий</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

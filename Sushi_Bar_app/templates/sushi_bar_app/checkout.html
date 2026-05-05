@@ -1,0 +1,40 @@
+{% extends 'sushi_bar_app/base.html' %}
+{% block title %}Оформление заказа | MISO{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <h1>📝 Оформление заказа</h1>
+</div>
+
+<div class="checkout-grid">
+    <div class="checkout-summary">
+        <h3>Ваш заказ:</h3>
+        {% for item in cart.items.all %}
+        <div class="summary-row">
+            <span>{{ item.menuitem.image }} {{ item.menuitem.name }} x{{ item.quantity }}</span>
+            <span>{{ item.item_price }} ₽</span>
+        </div>
+        {% endfor %}
+        <div class="summary-total">
+            <strong>Итого: {{ cart.total_price }} ₽</strong>
+        </div>
+    </div>
+    
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Телефон для связи *</label>
+            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="form-group">
+            <label>Адрес доставки *</label>
+            <textarea name="address" placeholder="Улица, дом, квартира" required></textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+            <a href="{% url 'cart' %}" class="btn btn-secondary">Вернуться в корзину</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

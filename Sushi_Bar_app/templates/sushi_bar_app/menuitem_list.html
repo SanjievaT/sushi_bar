@@ -1,0 +1,42 @@
+{% extends 'sushi_bar_app/base.html' %}
+{% block title %}Меню | MISO{% endblock %}
+{% block content %}
+
+<div class="category-nav">
+    <a href="#all" class="category-tag active" onclick="filterCategory('all')">Все</a>
+    {% for cat in categories %}
+    <a href="#cat{{ cat.id }}" class="category-tag" onclick="filterCategory('cat{{ cat.id }}')">
+        {{ cat.name }}
+    </a>
+    {% endfor %}
+</div>
+
+{% for cat in categories %}
+<div class="category-section" id="cat{{ cat.id }}">
+    <div class="category-header">
+        <h2>{{ cat.name }}</h2>
+        {% if cat.discount > 0 %}
+        <span class="discount-badge">-{{ cat.discount }}%</span>
+        {% endif %}
+    </div>
+    <div class="menu-grid">
+        {% for item in cat.menu_items.all %}
+        <div class="menu-card">
+            <div class="card-image">{{ item.image }}</div>
+            <div class="card-content">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description|truncatechars:80 }}</p>
+                <div class="card-footer">
+                    <span class="price">{{ item.price }} ₽</span>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'add-to-cart' item.pk %}" class="btn btn-primary btn-small">🛒 В корзину</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

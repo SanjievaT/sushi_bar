@@ -1,0 +1,44 @@
+{% extends 'sushi_bar_app/base.html' %}
+{% block title %}Мои заказы | MISO{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <h1>📋 Мои заказы</h1>
+</div>
+
+{% if total_spent %}
+<div class="total-spent">
+    💰 Всего потрачено: <strong>{{ total_spent }} ₽</strong> | Заказов: {{ orders_count }}
+</div>
+{% endif %}
+
+{% for order in orders %}
+<div class="order-card">
+    <div class="order-header">
+        <div>
+            <h3>Заказ #{{ order.id }}</h3>
+            <span class="order-date">{{ order.order_date|date:"d.m.Y H:i" }}</span>
+            <span class="order-status">{{ order.status }}</span>
+        </div>
+        <div class="order-total">{{ order.total_price }} ₽</div>
+    </div>
+    
+    <div class="order-items">
+        {% for item in order.items.all %}
+        <div class="order-item-row">
+            <span>{{ item.menuitem.image }}</span>
+            <span>{{ item.menuitem.name }}</span>
+            <span>x{{ item.quantity }}</span>
+            <span>{{ item.item_price }} ₽</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% empty %}
+<div class="empty-state">
+    <p>📭 У вас пока нет заказов</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Перейти в меню</a>
+</div>
+{% endfor %}
+
+{% endblock %}

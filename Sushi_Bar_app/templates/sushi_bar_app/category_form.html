@@ -1,0 +1,10 @@
+{% extends 'sushi_bar_app/base.html' %}
+{% block title %}Категория | MISO{% endblock %}
+{% block content %}
+<h1>{% if object %}Редактировать{% else %}Добавить{% endif %} категорию</h1>
+<form method="post" class="styled-form">
+    {% csrf_token %}{{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% url 'category-list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

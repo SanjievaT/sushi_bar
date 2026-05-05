@@ -1,0 +1,19 @@
+{% extends 'sushi_bar_app/base.html' %}
+{% block title %}Позиции | MISO{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Позиции заказов</h1>
+    <a href="{% url 'orderitem-add' %}" class="btn btn-primary">Добавить</a>
+</div>
+<table class="styled-table">
+    <thead><tr><th>ID</th><th>Заказ</th><th>Блюдо</th><th>Кол-во</th><th>Действия</th></tr></thead>
+    <tbody>
+    {% for item in order_items %}
+    <tr>
+        <td>{{ item.id }}</td><td>#{{ item.order.id }}</td><td>{{ item.menuitem.name }}</td><td>{{ item.quantity }}</td>
+        <td><a href="{% url 'orderitem-edit' item.pk %}" class="btn btn-small btn-secondary">Изменить</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

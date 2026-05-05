@@ -1,0 +1,12 @@
+{% extends 'sushi_bar_app/base.html' %}
+{% block title %}{{ item.name }} | MISO{% endblock %}
+{% block content %}
+<div class="detail-card">
+    <h1>{{ item.name }}</h1>
+    <div class="price-tag">{{ item.price }} ₽</div>
+    <p>{{ item.description }}</p>
+    <p>Дата: {{ item.created_date }}</p>
+    <a href="{% url 'menu-edit' item.pk %}" class="btn btn-primary">Редактировать</a>
+    <a href="{% url 'menu-list' %}" class="btn btn-secondary">Назад</a>
+</div>
+{% endblock %}

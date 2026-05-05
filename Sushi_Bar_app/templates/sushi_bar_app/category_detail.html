@@ -1,0 +1,10 @@
+{% extends 'sushi_bar_app/base.html' %}
+{% block title %}{{ category.name }} | MISO{% endblock %}
+{% block content %}
+<div class="detail-card">
+    <h1>{{ category.name }}</h1>
+    <p>Скидка: {{ category.discount }}%</p>
+    <a href="{% url 'category-edit' category.pk %}" class="btn btn-primary">Редактировать</a>
+    <a href="{% url 'category-list' %}" class="btn btn-secondary">Назад</a>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}MISO Sushi Bar{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'sushi_bar_app/css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <a href="{% url 'home' %}">
+                    <span class="logo-text">MISO</span>
+                    <span class="logo-subtitle">SUSHI BAR</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{% url 'menu-list' %}">Меню</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'cart' %}">🛒 Корзина</a></li>
+                <li><a href="{% url 'order-history' %}">Мои заказы</a></li>
+                <li><a href="{% url 'logout' %}">Выйти ({{ user.username }})</a></li>
+                {% else %}
+                <li><a href="{% url 'login' %}">Войти</a></li>
+                <li><a href="{% url 'register' %}">Регистрация</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <p>MISO Sushi Bar</p>
+    </footer>
+</body>
+</html>
